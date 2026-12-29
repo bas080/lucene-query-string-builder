@@ -139,16 +139,16 @@ function proximity (first, second, distance) {
  * between the lower and upper bound specified by the Range Query. Range
  * Queries can be inclusive or exclusive of the upper and lower bounds.
  *
- * @param {string}
- * @param {string}
+ * @param {string|number} from
+ * @param {string|number} to
  * @param {boolean} [includeLeft=false]
  * @param {boolean} [includeRight=false]
  *
  * @returns {string}
  */
 function range (from, to, includeLeft, includeRight) {
-  assertString(from, 'from', 0)
-  assertString(from, 'to', 1)
+  assertStringOrNumber(from, 'from')
+  assertStringOrNumber(to, 'to')
 
   return surrounder(
     includeLeft ? '[' : '{',
@@ -219,6 +219,15 @@ function within (left, right, value) {
 
 function assertString (value, name) {
   if (typeof value !== 'string') { throw new TypeError(`${name} should be a string`) }
+}
+
+function assertStringOrNumber (value, name) {
+  if (typeof value === 'string') { return }
+  if (typeof value === 'number') {
+    if (!Number.isFinite(value)) { throw new RangeError(`${name} should be a finite number`) }
+    return
+  }
+  throw new TypeError(`${name} should be a string or a number`)
 }
 
 function assertRange (min, max, value, name) {

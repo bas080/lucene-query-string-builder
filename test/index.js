@@ -19,6 +19,44 @@ test('range', t => {
   t.equal(l.range('a', 'b', true), '[ a TO b }')
   t.equal(l.range('a', 'b', false, true), '{ a TO b ]')
   t.equal(l.range('a', 'b'), '{ a TO b }')
+
+  t.equal(l.range(10, 20, true, true), '[ 10 TO 20 ]')
+  t.equal(l.range(10, 20, true), '[ 10 TO 20 }')
+  t.equal(l.range(10, 20, false, true), '{ 10 TO 20 ]')
+  t.equal(l.range(10, 20), '{ 10 TO 20 }')
+
+  t.equal(l.range(0, 100), '{ 0 TO 100 }')
+  t.equal(l.range(-5, 5, true, true), '[ -5 TO 5 ]')
+  t.equal(l.range(1.5, 2.5), '{ 1.5 TO 2.5 }')
+  t.equal(l.range(-0, 1), '{ 0 TO 1 }')
+
+  t.equal(l.range(10, '*'), '{ 10 TO * }')
+  t.equal(l.range('*', 20, true, true), '[ * TO 20 ]')
+
+  t.equal(l.field('age', l.range(10, 20)), 'age: { 10 TO 20 }')
+  const findUserLuceneQueryString = l.builder((data) => {
+    return l.group(l.and(
+      l.field('eye-color', l.term(data.eye.color)),
+      l.field('age', l.range(data.age.min, data.age.max))
+    ))
+  })
+  t.equal(findUserLuceneQueryString({
+    eye: { color: 'brown' },
+    age: { min: 10, max: 20 }
+  }), '( eye-color: "brown" AND age: { 10 TO 20 } )')
+
+  const invalidTypes = [undefined, null, true, {}, [], new Date(), BigInt(10)]
+  invalidTypes.forEach(function (invalid) {
+    t.throws(l.range.bind(null, invalid, 'b'), TypeError)
+    t.throws(l.range.bind(null, 'a', invalid), TypeError)
+  })
+
+  const nonFiniteNumbers = [NaN, Infinity, -Infinity]
+  nonFiniteNumbers.forEach(function (invalid) {
+    t.throws(l.range.bind(null, invalid, 20), RangeError)
+    t.throws(l.range.bind(null, 10, invalid), RangeError)
+  })
+
   t.end()
 })
 

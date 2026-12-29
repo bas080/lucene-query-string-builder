@@ -60,7 +60,7 @@ var luceneQueryString = findUserLuceneQueryString({
   }
 });
 
-luceneQueryString === '( eye-color: "brown" AND age:{ 10 TO 20 } )' // => true
+luceneQueryString === '( eye-color: "brown" AND age: { 10 TO 20 } )' // => true
 
 ```
 The functions are based on the lucene specifications found here:
@@ -110,7 +110,7 @@ https://lucene.apache.org/core/2_9_4/queryparsersyntax.html#Terms
   /***
    * range
    *
-   * Takes two strings and 2 booleans.
+   * Takes two strings or numbers and 2 booleans.
    */
 
   /* combined with the field function to query for ages between 10 and 20 */
