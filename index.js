@@ -181,8 +181,9 @@ function required (term) {
 function surrounded (middle) {
   assertString(middle, 'middle', 0)
 
-  return function surround () {
-    return Array.prototype.slice.call(arguments).join(` ${middle} `)
+  return function surround (...args) {
+    const clauses = args.length === 1 && Array.isArray(args[0]) ? args[0] : args
+    return clauses.join(` ${middle} `)
   }
 }
 
