@@ -89,9 +89,10 @@ https://lucene.apache.org/core/2_9_4/queryparsersyntax.html#Terms
   /***
    * or/and/not
    *
-   * These functions are variadic and all work the same way. This example only
-     shows the or but it works similar with and and not
+   * Each operator accepts either separate clauses or a single array.
    */
+
+  _.and([_.term('hello'), _.term('world')]); // => '"hello" AND "world"'
 
   _.or(_.term('hello'), _.term('world')); // => '"hello" OR "world"'
 

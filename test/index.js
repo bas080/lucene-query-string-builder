@@ -77,3 +77,15 @@ test('or/and/not', t => {
   })
   t.end()
 })
+
+test('or/and/not accept a single array of clauses', t => {
+  const clauses = Object.freeze(['red', 'white', 'blue'].map(l.term))
+  for (const operator of ['or', 'and', 'not']) {
+    const join = l[operator]
+    t.equal(join(clauses), join(...clauses))
+    t.equal(join([clauses[0]]), join(clauses[0]))
+    t.equal(join([]), join())
+  }
+  t.equal(l.and(['a', l.or(['b', 'c'])]), 'a AND b OR c')
+  t.end()
+})
